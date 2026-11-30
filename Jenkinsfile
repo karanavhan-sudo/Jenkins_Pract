@@ -6,6 +6,7 @@ pipeline {
         PATH = "/home/avhan/.nvm/versions/node/v23.6.0/bin:${env.PATH}"
     }
 
+    
     stages {
         stage('Environment Check') {
             steps {
