@@ -1,13 +1,20 @@
+
 pipeline {
     agent any
 
+    environment {
+        PATH = "/home/avhan/.nvm/versions/node/v23.6.0/bin:${env.PATH}"
+    }
+
     stages {
-        stage('environment check'){
+        stage('Environment Check') {
             steps {
+                echo 'Checking Node.js and npm versions...'
                 sh 'node --version'
                 sh 'npm --version'
             }
         }
+
         stage('Start') {
             steps {
                 echo 'Hello from Jenkins!'
@@ -22,7 +29,7 @@ pipeline {
 
         stage('Finish') {
             steps {
-              echo 'Webhook triggered this pipeline!'
+                echo 'Webhook triggered this pipeline!'
             }
         }
     }
